@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Campfold: co-op tower defense made of paper</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Campfold is a co-op roguelite tower defense for 1 to 4 campers stuck in a Mushroom Wizard’s paper world.">
+<meta property="og:title" content="Campfold"><meta property="og:description" content="A co-op roguelite tower defense for 1 to 4 campers stuck in a Mushroom Wizard’s paper world."><meta property="og:type" content="website"><meta property="og:url" content="https://playcampfold.com/"><meta property="og:image" content="https://playcampfold.com/a/campfold-key-art.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://playcampfold.com/">
+<link rel="icon" href="a/favicon.png">
+<style>
+@font-face{font-family:Grandstander;src:url(a/grandstander.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(a/opensans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--paper:#f5ede0;--ink:#2b1e14;--soft:#5d4935;--night:#14231d;--meadow:#93a87c;--fire:#c8452b;--gold:#e9b84a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grandstander,"Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(31px,3.9vw,50px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:800}
+h3{font-size:clamp(23px,2.2vw,30px);font-weight:750}
+p{margin:0;max-width:62ch}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.in{width:min(1240px,100% - 40px);margin-inline:auto}
+section,footer{position:relative;padding-block:clamp(48px,6vw,92px)}
+.tear{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(18px,2.4vw,34px);pointer-events:none}
+
+nav{position:sticky;top:0;z-index:9;background:var(--night);color:var(--paper)}
+nav .in{display:flex;align-items:center;gap:clamp(4px,1.6vw,20px);height:56px}
+nav a{font:650 17px/1 Grandstander,sans-serif;text-decoration:none;padding:14px 8px;white-space:nowrap}
+nav a:hover{color:var(--gold)}
+nav .home{margin-right:auto;font-weight:800;font-size:21px;padding-left:0}
+
+.hero{padding:0;height:min(56.25vw,max(540px,100svh - 200px));overflow:hidden;background:#0c1512}
+.scene{position:absolute;bottom:-6px;left:0;width:100%;aspect-ratio:1344/756}
+.scene>*{position:absolute;max-width:none}
+.scene .sky{inset:0;width:100%;height:100%}
+.open,.rip{opacity:0}.open{transition:opacity .5s}.open.on,.rip.on{opacity:1}
+.who{transform-origin:50% 96%;animation:breathe 4s ease-in-out infinite}
+.monkey{transform-origin:26% 8%;animation:swing 5s ease-in-out infinite}
+.fire{transform-origin:50% 90%;animation:flicker 1.1s ease-in-out infinite}
+.glow{left:32%;top:62%;width:44%;height:46%;background:radial-gradient(closest-side,#ffb34a66,#ffb34a00);animation:glow 2.3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.013)}}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes flicker{30%{transform:scale(1.02,1.045)}60%{transform:scale(.99,.985)}}
+@keyframes glow{50%{opacity:.6}}
+.logo{position:absolute;z-index:2;left:1.8vw;top:1.6vw;width:min(30vw,560px)}
+
+.pitch{background:var(--paper);padding-block:clamp(26px,3vw,44px) clamp(60px,6vw,96px)}
+.pitch .in{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:20px 56px;align-items:center}
+.pitch p{font-size:19px;color:var(--soft);margin-top:12px}
+.wish{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:10px 34px 6px;border-radius:12px;background:var(--fire);color:#fff;font:750 23px/1.1 Grandstander,sans-serif;text-decoration:none;box-shadow:0 5px 0 #8c2a18;white-space:nowrap}
+span.wish{background:none;color:inherit;border:3px dashed currentColor;box-shadow:none}a.wish:hover{background:#d8523a}a.wish:active{transform:translateY(3px);box-shadow:0 2px 0 #8c2a18}
+.cta{text-align:center}.cta small{display:block;margin-top:14px;font-size:15px;color:var(--soft)}
+
+.film{background:#21392f;color:var(--paper);padding-bottom:clamp(76px,8vw,124px)}
+.film h2{margin-bottom:26px}
+.film video{object-fit:cover;width:100%;aspect-ratio:16/9;background:#000;border:10px solid var(--paper);border-radius:4px;box-shadow:0 18px 40px #0007}
+.film p{margin-top:16px;font-size:15px;color:#cfd8c6}
+
+.how{background:var(--meadow);padding-bottom:clamp(76px,8vw,124px)}
+.row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(34px,4.5vw,64px)}
+.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.clip video{border:8px solid var(--paper);border-radius:3px;box-shadow:0 10px 22px #2b1e1440;width:100%;height:auto}
+.row p{margin-top:12px}
+
+.clips{background:var(--paper);padding-bottom:clamp(76px,8vw,124px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:34px}
+.clip{margin:0}
+.clip video{aspect-ratio:16/10;object-fit:cover;border-color:#fffaf0;background:var(--meadow)}
+.clip figcaption{margin-top:12px;font-size:16px;line-height:1.5}
+.clip b{display:block;font:750 21px/1.2 Grandstander,sans-serif}
+
+.film .under{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:14px;flex-wrap:wrap}.film .under p{margin:0}
+.pause{min-height:44px;padding:8px 18px;border:2px solid var(--paper);border-radius:10px;background:none;color:var(--paper);font:650 16px/1 Grandstander,sans-serif;cursor:pointer}
+.pause:hover{background:var(--paper);color:var(--ink)}
+.lead{margin-top:14px;font-size:19px}
+.friends{background:var(--paper)}.friends .row p{font-size:19px}.row.first{margin-top:0}
+.friends,.table,.threat{padding-bottom:clamp(76px,8vw,124px)}
+.table{background:var(--night);color:var(--paper)}
+.threat{background:#2b2140;color:var(--paper)}.threat .wide{margin-top:30px;width:100%;border:10px solid var(--paper);border-radius:4px}
+.row video{border:8px solid var(--paper);border-radius:3px;box-shadow:0 10px 22px #0004;width:100%;height:auto}
+.friends .row video,.clips .row video{border-color:#fffaf0}.row.flip video{order:2}
+.who-made{background:#e6b566;padding-bottom:clamp(76px,8vw,124px)}
+.who-made blockquote{margin:22px 0 0;font-size:clamp(19px,1.7vw,22px);line-height:1.6}.who-made blockquote p+p{margin-top:16px}
+.who-made .sig{all:unset;display:block;margin-top:20px;font:800 30px/1 Grandstander,sans-serif}
+
+.crew{background:var(--night);color:#fff;padding-bottom:0}
+.crew .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}
+.crew article{display:flex;flex-direction:column;background:var(--c);padding:26px clamp(14px,1.6vw,28px) 0}
+.crew article p{font-size:16px;line-height:1.5;margin:8px 0 22px}
+.crew img{margin-top:auto;height:clamp(170px,17vw,300px);width:100%;object-fit:contain;object-position:50% 100%}
+
+.press{background:var(--paper);padding-top:clamp(56px,6vw,92px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:34px clamp(28px,5vw,80px);margin-top:30px}
+dl{margin:0}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #2b1e1430}
+dt{font-weight:700}dd{margin:0}
+.press h3{margin:0 0 10px}.press .t+.t{margin-top:30px}
+.copy{margin-top:12px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);font:650 16px/1 Grandstander,sans-serif;cursor:pointer}
+.copy:hover{background:var(--ink);color:var(--paper)}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.pics a{display:block;text-decoration:none;font-size:15px;line-height:1.4}
+.pics img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;margin-bottom:8px;background:#21392f}
+.pics .fit{object-fit:contain;padding:8px}
+.pics a:hover span{text-decoration:underline}
+
+footer{background:var(--night);color:var(--paper);text-align:center}
+footer img{width:min(300px,64vw);margin:0 auto 26px}
+footer small{color:#b9c4b4!important}
+footer p{margin:34px auto 0;font-size:15px;color:#b9c4b4}
+
+@media(max-width:900px){
+ .hero{height:min(118vw,600px)}
+ .scene{--h:min(118vw,600px);height:var(--h);width:calc(var(--h)*1.7778);bottom:auto;top:0;left:calc(50vw - var(--h)*.915)}
+ .logo{display:none}
+ .pitch{text-align:center;padding-top:0}
+ .pitch .in{grid-template-columns:minmax(0,1fr);gap:26px}.pitch p{margin-inline:auto}
+ .pitch .logo{display:block;position:relative;left:auto;top:auto;width:min(66vw,360px);margin:-34px auto 20px}
+ .row,.row.flip,.cols{grid-template-columns:minmax(0,1fr)}.row.flip video{order:0}
+ .grid,.pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+ .crew .five{grid-template-columns:minmax(0,1fr)}
+ .crew article{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:0 14px;padding-top:18px;align-content:start}
+ .crew article h3{align-self:end}.crew article p{grid-column:1;margin-bottom:20px}
+ .crew img{grid-column:2;grid-row:1/3;height:170px;align-self:end}
+}
+@media(min-width:901px){.pitch .logo{display:none}}
+@media(max-width:560px){
+ nav .opt{display:none}
+ dl div{grid-template-columns:7em minmax(0,1fr);gap:8px}dd{overflow-wrap:anywhere}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .film video,.row video,.clip video,.threat .wide{border-width:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene *{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav aria-label="Main"><div class="in"><a class="home" href="#top">Campfold</a><a href="#game">The game</a><a class="opt" href="#campers">Campers</a><a class="opt" href="#who">Who made this</a><a href="#press">Press kit</a></div></nav>
+<main id="top">
+<section class="hero" aria-label="Five campers around a campfire while Mycelium Mattias, the Mushroom Wizard, tears open the paper sky">
+ <div class="scene" id="scene">
+  <img class="sky" src="a/sky.jpg" alt="">
+  <video class="sky rip" id="rip" src="a/rip.mp4" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+  <img class="sky open" id="open" src="a/sky_open.jpg" alt="">
+  <div class="glow"></div>
+ </div>
+ <img class="logo" src="a/logo.webp" alt="Campfold">
+</section>
+<section class="pitch"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L16 11.5L38 7.8L59 7.5L69 8.7L79 9.0L89 5.8L107 10.4L119 8.4L141 13.8L162 13.0L192 8.7L219 7.6L231 4.9L246 9.5L259 11.2L281 10.5L302 6.8L312 5.1L335 5.8L351 8.1L369 7.1L395 10.3L409 11.7L429 16.0L454 13.7L483 10.1L501 13.4L513 13.5L523 15.4L548 16.1L575 14.1L599 15.1L620 14.7L647 19.2L666 20.2L676 21.4L699 25.4L725 21.7L742 22.4L751 20.9L764 16.2L774 18.7L786 15.6L803 19.2L814 18.1L834 21.5L861 24.1L875 21.9L892 24.7L921 19.8L934 16.4L948 16.0L969 13.5L978 12.9L995 13.9L1024 16.0L1044 17.0L1067 12.2L1095 15.4L1122 18.4L1139 16.8L1151 17.9L1161 13.1L1174 10.0L1190 6.3L1199 4.1L1211 4.4L1220 9.7L1242 7.0L1256 6.7L1273 4.2L1300 10.7L1319 11.2L1329 7.8L1346 6.5L1372 4.4L1381 10.5L1402 7.6L1422 4.0L1442 10.5L1469 13.1L1484 12.0L1496 15.2L1516 18.0L1532 14.8L1558 19.6L1585 22.0L1600 23.4L1600 34Z"/><path fill="#f5ede0" d="M0 34L0 19.1L16 17.1L38 12.5L59 10.6L69 11.8L79 13.4L89 10.1L107 16.9L119 16.1L141 19.1L162 20.7L192 16.7L219 15.4L231 9.7L246 13.7L259 15.3L281 14.5L302 10.8L312 11.2L335 13.3L351 15.3L369 12.5L395 16.5L409 18.7L429 19.4L454 20.0L483 17.6L501 20.3L513 20.3L523 20.8L548 20.0L575 21.0L599 19.8L620 21.7L647 27.0L666 25.2L676 26.4L699 33.0L725 28.3L742 26.2L751 24.5L764 19.9L774 26.2L786 22.6L803 23.0L814 25.2L834 29.4L861 30.4L875 26.7L892 30.5L921 23.4L934 19.4L948 23.9L969 19.7L978 18.5L995 21.6L1024 21.1L1044 24.3L1067 19.4L1095 19.5L1122 22.6L1139 21.3L1151 22.1L1161 19.1L1174 14.3L1190 11.4L1199 7.8L1211 11.9L1220 14.5L1242 12.3L1256 12.6L1273 11.7L1300 15.8L1319 18.8L1329 13.3L1346 12.2L1372 10.0L1381 13.6L1402 12.8L1422 7.9L1442 13.5L1469 20.1L1484 15.9L1496 20.6L1516 24.6L1532 20.5L1558 24.3L1585 27.6L1600 29.1L1600 34Z"/></svg><div class="in">
+ <div><img class="logo" src="a/logo.webp" alt="Campfold">
+ <h1>Defend the road with whatever you brought</h1>
+ <p>Campfold is a co-op roguelite tower defense for 1 to 4 campers stuck in a Mushroom Wizard’s paper world.</p></div>
+ <div class="cta"><span class="wish">Coming to Steam</span><small>The Steam page opens soon</small></div>
+</div></section>
+
+<section class="film" id="game"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L11 17.0L34 21.1L49 17.8L73 18.9L88 20.2L106 22.2L117 18.3L145 16.4L160 19.2L182 15.1L202 16.7L215 18.0L227 15.9L237 12.8L267 12.2L297 12.0L318 16.2L342 12.1L363 13.9L376 10.0L403 10.9L416 11.0L430 14.6L449 10.7L476 7.2L491 4.0L515 4.0L535 4.0L554 7.5L574 8.2L594 8.6L615 5.5L634 4.3L661 10.3L672 7.4L695 9.3L705 12.2L734 11.8L750 13.0L779 10.9L794 8.4L816 9.1L831 8.9L840 7.9L870 9.8L885 15.0L901 12.5L911 9.3L924 7.5L952 6.3L966 8.6L994 7.5L1019 7.3L1040 9.4L1069 12.8L1088 16.6L1105 15.2L1134 15.6L1160 13.7L1188 15.0L1202 19.3L1221 17.1L1235 12.8L1249 15.0L1260 12.6L1279 13.4L1296 16.5L1310 15.0L1328 11.3L1342 8.3L1366 5.8L1389 4.4L1412 7.5L1428 13.0L1451 13.9L1461 13.1L1475 13.1L1504 17.0L1514 18.5L1543 18.4L1554 21.6L1572 25.4L1599 26.0L1600 20.0L1600 34Z"/><path fill="#21392f" d="M0 34L0 22.0L11 21.6L34 24.8L49 22.7L73 24.9L88 23.2L106 27.4L117 25.3L145 21.9L160 24.9L182 19.6L202 24.6L215 22.2L227 22.3L237 19.0L267 15.2L297 20.0L318 20.3L342 20.1L363 21.5L376 17.5L403 18.2L416 16.0L430 19.8L449 15.4L476 14.9L491 7.1L515 7.7L535 11.8L554 14.5L574 14.7L594 16.4L615 11.1L634 11.5L661 15.5L672 14.9L695 12.6L705 17.4L734 17.7L750 20.0L779 16.0L794 14.8L816 16.9L831 14.0L840 11.9L870 13.0L885 22.3L901 17.9L911 14.3L924 13.1L952 9.9L966 12.7L994 11.7L1019 11.6L1040 16.7L1069 17.1L1088 20.0L1105 22.5L1134 21.4L1160 16.8L1188 21.4L1202 25.8L1221 23.3L1235 19.7L1249 20.2L1260 16.8L1279 20.2L1296 22.6L1310 21.5L1328 15.2L1342 13.2L1366 12.2L1389 9.3L1412 13.5L1428 18.3L1451 20.6L1461 17.8L1475 18.6L1504 24.1L1514 23.1L1543 22.3L1554 27.7L1572 29.0L1599 33.0L1600 24.4L1600 34Z"/></svg><div class="in">
+ <video class="loop " src="a/reel.mp4" poster="a/reel.jpg" muted loop playsinline preload="none" aria-label="Short moments from the game: Mattias drops a boss on the road, puddles catch fire, squirrels throw acorns and the land turns purple"></video>
+ <div class="under"><p>Filmed in the game, up close. Some of the art is still being replaced.</p><button class="pause" id="pause">Pause the clips</button></div>
+</div></section>
+
+<section class="friends"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L12 16.9L35 16.4L48 19.1L74 18.6L94 15.4L103 14.1L124 9.9L150 8.0L164 4.5L194 8.4L221 10.6L231 9.5L250 6.5L279 6.5L292 10.9L303 15.8L322 16.2L338 15.9L351 11.1L378 9.0L403 7.0L433 12.2L458 15.2L479 17.5L490 16.9L517 13.6L545 17.7L563 15.9L581 14.7L611 13.6L621 9.7L645 15.4L664 15.3L685 17.7L698 18.4L719 19.1L732 15.2L748 19.4L764 19.8L780 15.1L790 18.2L816 16.5L839 18.0L867 22.1L884 26.0L914 25.2L941 23.6L958 19.8L985 15.7L996 18.6L1021 17.9L1048 13.0L1062 11.2L1080 8.5L1090 7.8L1118 13.7L1143 13.7L1157 18.5L1177 20.3L1187 16.6L1213 19.3L1241 19.7L1259 19.8L1286 17.1L1306 14.6L1331 9.8L1354 15.1L1364 16.0L1386 19.4L1408 16.3L1425 20.7L1453 16.2L1464 11.9L1474 11.9L1486 16.0L1509 12.1L1529 10.8L1548 8.6L1561 6.4L1578 9.8L1598 6.0L1600 11.1L1600 34Z"/><path fill="#f5ede0" d="M0 34L0 21.9L12 23.9L35 19.4L48 24.4L74 21.9L94 22.3L103 18.0L124 16.5L150 12.3L164 11.0L194 13.0L221 13.8L231 14.5L250 11.1L279 14.0L292 15.4L303 21.3L322 22.0L338 23.6L351 14.6L378 15.1L403 12.6L433 18.8L458 23.1L479 22.0L490 23.4L517 19.2L545 23.5L563 19.3L581 21.7L611 21.5L621 14.5L645 20.0L664 23.3L685 21.3L698 21.8L719 22.5L732 22.3L748 26.2L764 25.0L780 21.2L790 21.3L816 22.7L839 23.2L867 27.7L884 30.9L914 30.2L941 27.7L958 23.0L985 20.9L996 22.9L1021 24.4L1048 20.1L1062 17.8L1080 13.8L1090 12.0L1118 18.7L1143 19.2L1157 24.7L1177 28.1L1187 20.0L1213 24.7L1241 25.1L1259 26.4L1286 24.6L1306 21.5L1331 15.9L1354 21.9L1364 22.3L1386 26.7L1408 22.8L1425 27.1L1453 20.4L1464 19.5L1474 16.8L1486 22.1L1509 19.2L1529 18.6L1548 16.6L1561 9.4L1578 14.4L1598 10.6L1600 16.1L1600 34Z"/></svg><div class="in"><div class="row first">
+ <video class="loop " src="a/dice.mp4" poster="a/dice.jpg" muted loop playsinline preload="none" aria-label="Two dice tie, roll again, and the Barfly wins the Keg Hose"></video>
+ <div><h2>Bring friends. Argue with them.</h2><p>Up to four of you vote on where to go and pick from the same loot. If two of you want the same thing, you roll for it. If you tie, you roll again.</p></div></div>
+</div></section>
+
+<section class="table"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L11 11.3L33 8.6L45 9.2L62 7.2L80 11.8L91 9.2L101 7.4L112 13.4L128 18.6L139 22.1L159 22.9L182 19.4L196 20.6L208 14.9L233 16.2L247 16.2L275 13.8L287 13.2L299 12.1L309 15.2L335 13.9L352 11.6L381 15.9L404 12.5L417 15.6L430 17.4L447 12.3L461 16.9L476 18.3L501 16.8L521 20.1L545 19.6L565 18.4L583 19.6L598 22.6L613 18.7L642 13.3L659 14.1L678 17.5L701 17.2L710 21.7L727 19.3L740 15.6L751 11.8L775 10.3L794 12.5L805 15.5L818 18.5L845 17.5L861 17.1L889 21.6L913 19.6L931 20.9L946 22.9L963 22.5L983 21.6L1009 24.5L1035 24.5L1052 22.0L1071 24.5L1095 19.0L1109 14.0L1125 17.4L1147 12.3L1172 13.8L1191 9.3L1200 5.9L1227 6.3L1237 10.8L1257 9.8L1274 7.7L1284 11.7L1311 10.7L1332 15.0L1342 20.0L1353 18.0L1364 14.5L1376 12.2L1394 14.0L1414 16.5L1443 13.5L1459 14.6L1472 10.0L1499 10.9L1516 13.0L1531 12.0L1543 11.7L1558 12.7L1586 15.9L1600 16.6L1600 34Z"/><path fill="#14231d" d="M0 34L0 22.3L11 15.1L33 16.4L45 13.0L62 14.6L80 17.3L91 15.7L101 15.3L112 16.6L128 23.1L139 25.7L159 27.5L182 23.7L196 26.9L208 22.0L233 20.5L247 21.3L275 17.4L287 16.6L299 15.9L309 18.5L335 21.1L352 16.1L381 22.3L404 19.4L417 19.8L430 22.7L447 18.5L461 22.1L476 24.4L501 20.2L521 27.4L545 27.5L565 26.2L583 26.6L598 28.5L613 22.8L642 16.9L659 19.3L678 21.5L701 23.3L710 29.4L727 23.7L740 21.6L751 16.0L775 18.1L794 18.8L805 21.5L818 24.0L845 21.6L861 24.8L889 27.0L913 27.4L931 27.8L946 30.4L963 27.1L983 27.8L1009 30.5L1035 27.9L1052 29.3L1071 28.9L1095 24.1L1109 17.0L1125 22.3L1147 15.8L1172 18.2L1191 16.5L1200 9.8L1227 13.0L1237 15.3L1257 16.0L1274 14.8L1284 15.9L1311 14.4L1332 22.7L1342 24.6L1353 24.9L1364 18.8L1376 20.0L1394 21.6L1414 20.6L1443 20.7L1459 18.5L1472 17.2L1499 14.1L1516 17.6L1531 15.0L1543 19.0L1558 17.2L1586 21.7L1600 23.5L1600 34Z"/></svg><div class="in">
+ <h2>Mattias runs the game with his own hands</h2>
+ <p class="lead">Mycelium Mattias is a Mushroom Wizard, and you’re stuck in his paper world. He tears the sky open and reaches in whenever he likes.</p>
+ <div class="row"><video class="loop " src="a/titan-drop.mp4" poster="a/titan-drop.jpg" muted loop playsinline preload="none" aria-label="Mattias rips open the paper sky, holds the Toadstool Titan by the head and drops him on the road"></video><div><h3>He sets down the boss himself</h3><p>The Toadstool Titan doesn’t walk in. Mattias picks him up, drops him on your road and tapes the hole shut.</p></div></div>
+ <div class="row flip"><video class="loop " src="a/sack.mp4" poster="a/sack.jpg" muted loop playsinline preload="none" aria-label="Mattias’s giant hand empties a small sack of enemies onto the road"></video><div><h3>He saves some for last</h3><p>You think the fight is over. Then his hand comes down with a sack.</p></div></div>
+</div></section>
+
+<section class="how"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L21 17.5L45 20.8L60 24.6L81 25.6L106 26.0L121 23.0L145 22.7L170 20.2L199 14.5L223 13.3L232 15.3L242 12.6L258 9.5L271 6.1L297 4.0L310 4.0L338 6.1L364 12.2L384 11.5L401 9.7L422 15.2L442 17.7L469 20.6L493 20.2L504 18.2L531 17.2L554 14.4L575 11.7L601 15.3L610 16.9L621 21.1L634 16.5L661 17.4L671 16.7L697 13.1L722 11.3L740 10.8L750 10.4L770 12.2L791 9.4L812 8.1L840 5.1L865 4.0L886 4.2L905 7.7L931 4.0L958 7.2L969 10.3L995 9.7L1023 7.1L1041 5.8L1068 5.2L1082 11.7L1100 11.8L1123 9.1L1149 11.9L1169 15.3L1196 11.2L1225 12.0L1251 14.2L1280 17.0L1294 13.2L1311 11.0L1325 12.0L1345 11.5L1370 8.5L1388 8.9L1410 13.5L1431 8.7L1453 8.2L1471 10.0L1484 13.7L1501 12.5L1521 8.4L1537 14.3L1549 13.3L1574 13.3L1596 17.0L1600 16.0L1600 34Z"/><path fill="#93a87c" d="M0 34L0 19.7L21 20.6L45 27.5L60 28.3L81 30.9L106 29.6L121 29.8L145 28.0L170 23.7L199 20.4L223 16.8L232 20.1L242 17.1L258 16.3L271 12.1L297 8.1L310 8.7L338 11.4L364 19.3L384 16.3L401 16.5L422 18.5L442 21.3L469 27.5L493 25.1L504 21.5L531 21.2L554 19.6L575 15.2L601 20.2L610 24.9L621 24.5L634 21.3L661 22.0L671 20.5L697 20.9L722 15.7L740 14.8L750 15.6L770 15.6L791 14.7L812 12.0L840 10.6L865 7.7L886 11.5L905 13.2L931 10.2L958 11.3L969 13.5L995 13.9L1023 12.7L1041 8.8L1068 9.1L1082 19.3L1100 16.3L1123 13.0L1149 18.9L1169 19.7L1196 17.0L1225 17.6L1251 19.7L1280 20.2L1294 19.6L1311 15.7L1325 19.3L1345 19.3L1370 13.3L1388 16.2L1410 21.2L1431 12.6L1453 12.7L1471 17.5L1484 21.0L1501 16.6L1521 12.5L1537 21.6L1549 16.7L1574 17.3L1596 20.9L1600 20.4L1600 34Z"/></svg><div class="in">
+ <h2>Paper things act like real things</h2>
+ <div class="grid"><figure class="clip"><video class="loop " src="a/puddles.mp4" poster="a/puddles.jpg" muted loop playsinline preload="none" aria-label="A beer puddle and an oil puddle run together and catch fire"></video><figcaption><b>Puddles mix</b>Beer and oil run into one puddle. Then somebody drops a match.</figcaption></figure><figure class="clip"><video class="loop " src="a/tree.mp4" poster="a/tree.jpg" muted loop playsinline preload="none" aria-label="A tree burns down and a grill goes where it stood"></video><figcaption><b>Trees burn down</b>Set one on fire and it’s gone. Now there’s room for a grill.</figcaption></figure><figure class="clip"><video class="loop " src="a/squirrels.mp4" poster="a/squirrels.jpg" muted loop playsinline preload="none" aria-label="Squirrels climb a tree for acorns and throw them on the road"></video><figcaption><b>Squirrels pick a side</b>Pack a Bag of Trail Mix and they fetch acorns and throw them. Enemies slip on them.</figcaption></figure></div>
+</div></section>
+
+<section class="clips"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L22 10.3L37 8.2L62 11.0L89 7.5L107 4.0L121 5.7L130 4.1L153 6.2L167 8.4L193 4.4L219 8.0L235 5.6L264 5.4L275 4.0L302 6.7L328 10.2L348 15.7L365 16.1L391 17.1L418 17.6L442 12.6L456 10.9L467 8.8L478 7.5L500 7.3L517 5.6L531 11.3L554 13.0L567 15.6L579 14.3L609 15.8L629 17.5L656 19.9L670 14.5L686 12.2L699 17.1L726 14.9L749 13.9L777 13.6L792 11.3L813 9.5L834 14.3L851 11.6L881 12.2L892 8.1L904 10.4L929 10.3L940 9.8L969 10.9L999 15.1L1008 17.3L1031 17.3L1046 18.4L1057 17.2L1076 21.4L1103 18.1L1123 14.4L1151 18.2L1166 19.1L1188 15.0L1213 15.4L1238 15.7L1247 13.8L1257 18.3L1284 21.1L1300 15.8L1327 20.1L1338 19.2L1348 21.2L1374 16.5L1392 16.8L1407 20.3L1425 16.6L1445 18.7L1458 16.2L1488 17.5L1507 17.3L1518 14.2L1534 15.2L1548 12.4L1559 14.1L1572 18.3L1599 13.5L1600 15.4L1600 34Z"/><path fill="#f5ede0" d="M0 34L0 19.1L22 13.9L37 15.9L62 16.8L89 12.8L107 10.9L121 12.7L130 8.0L153 9.7L167 13.5L193 9.6L219 13.3L235 12.3L264 11.8L275 11.9L302 10.2L328 15.2L348 20.4L365 23.4L391 21.4L418 21.5L442 17.9L456 16.0L467 13.2L478 11.8L500 14.9L517 10.8L531 18.6L554 18.7L567 18.8L579 22.3L609 23.0L629 25.4L656 27.5L670 21.7L686 16.1L699 22.5L726 19.0L749 18.9L777 16.9L792 16.2L813 17.4L834 18.6L851 18.5L881 17.5L892 13.2L904 18.2L929 18.3L940 15.6L969 17.5L999 18.9L1008 21.8L1031 25.2L1046 24.3L1057 22.9L1076 28.2L1103 21.4L1123 20.3L1151 23.7L1166 26.4L1188 18.8L1213 23.2L1238 19.1L1247 17.7L1257 24.3L1284 27.5L1300 19.9L1327 23.7L1338 26.7L1348 25.4L1374 22.5L1392 22.9L1407 25.4L1425 22.5L1445 24.3L1458 23.9L1488 21.6L1507 23.9L1518 18.4L1534 20.2L1548 18.8L1559 18.6L1572 22.9L1599 20.3L1600 18.8L1600 34Z"/></svg><div class="in">
+ <h2>Look closer</h2>
+ <p class="lead">None of this helps you win. It just happens while you play, and nobody points at it.</p>
+ <div class="row"><video class="loop " src="a/goblin-quits.mp4" poster="a/goblin-quits.jpg" muted loop playsinline preload="none" aria-label="A goblin packs his bag, gets lost with a map, asks a rabbit, and ends up fishing beside a small tent"></video><div><h3>One goblin quits his job</h3><p>He packs his bag, gets lost and asks a rabbit for the way. If you keep an eye out, you’ll find him fishing by the sea.</p></div></div>
+ <div class="grid"><figure class="clip"><video class="loop " src="a/paper-walk.mp4" poster="a/paper-walk.jpg" muted loop playsinline preload="none" aria-label="Goblins and big bark monsters walk along the road on jointed paper legs"></video><figcaption><b>Everyone has paper legs</b>Every enemy is cut into pieces and walks like a paper puppet.</figcaption></figure><figure class="clip"><video class="loop " src="a/fox.mp4" poster="a/fox.jpg" muted loop playsinline preload="none" aria-label="A fox jumps at a rabbit, which gets away"></video><figcaption><b>The fox is hungry</b>It sneaks up on a rabbit and jumps. The rabbit is faster.</figcaption></figure><figure class="clip"><video class="loop " src="a/mailvin.mp4" poster="a/mailvin.jpg" muted loop playsinline preload="none" aria-label="Mailvin the mailman flies across the sea with a parcel hanging under him"></video><figcaption><b>Mailvin has a delivery</b>He flies right over your map with a parcel on a string.</figcaption></figure></div>
+</div></section>
+
+<section class="threat"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L10 14.1L22 16.8L41 12.0L51 14.8L64 17.2L86 16.9L113 17.6L134 16.2L148 12.4L166 11.6L191 9.8L209 15.0L231 16.6L254 20.5L267 22.4L278 18.8L299 16.4L319 13.4L333 13.0L355 15.3L374 14.0L404 16.9L424 17.1L436 13.7L447 18.4L473 13.5L497 12.5L520 12.2L536 8.4L549 8.6L573 6.2L591 12.2L602 11.7L629 13.7L658 14.9L681 12.2L698 12.9L726 14.9L742 18.7L764 20.4L777 17.2L798 16.2L813 20.2L842 21.2L871 22.5L890 17.6L911 21.3L932 22.7L949 16.8L969 15.0L989 19.7L1018 23.2L1041 22.2L1061 25.3L1071 19.1L1081 18.0L1111 21.5L1132 25.1L1156 26.0L1170 20.5L1184 23.2L1211 22.9L1224 20.7L1238 20.7L1263 23.4L1285 20.3L1301 16.6L1313 11.8L1324 16.5L1344 20.9L1364 17.8L1379 17.1L1401 14.7L1425 9.9L1448 7.6L1460 12.0L1485 9.7L1495 12.8L1523 9.1L1552 12.7L1566 8.5L1590 8.1L1600 13.8L1600 34Z"/><path fill="#2b2140" d="M0 34L0 18.7L10 18.8L22 22.6L41 19.7L51 18.1L64 20.5L86 20.3L113 21.9L134 20.9L148 17.8L166 16.4L191 13.8L209 20.8L231 20.5L254 25.0L267 25.8L278 22.1L299 21.7L319 18.5L333 19.3L355 22.8L374 20.7L404 20.6L424 23.7L436 19.9L447 25.2L473 16.5L497 16.9L520 19.8L536 15.9L549 12.2L573 10.1L591 16.0L602 16.3L629 21.3L658 19.8L681 17.7L698 20.4L726 21.8L742 22.9L764 26.6L777 21.7L798 20.1L813 25.6L842 28.7L871 27.9L890 25.0L911 26.7L932 26.2L949 24.7L969 18.2L989 27.2L1018 28.2L1041 29.2L1061 33.0L1071 23.0L1081 25.7L1111 24.7L1132 28.3L1156 29.4L1170 25.2L1184 28.9L1211 27.0L1224 27.4L1238 26.3L1263 28.9L1285 23.5L1301 20.1L1313 18.3L1324 23.6L1344 28.7L1364 23.3L1379 20.3L1401 20.1L1425 15.0L1448 13.2L1460 17.6L1485 14.6L1495 17.0L1523 14.8L1552 16.8L1566 12.8L1590 12.5L1600 20.3L1600 34Z"/></svg><div class="in">
+ <h2>Stay out too long and the land goes bad</h2>
+ <p class="lead">Exploring finds you better stuff, but it raises the Threat. This is the same road at Crisp, Crumpled, Crushed and Corrupted.</p>
+ <video class="loop wide" src="a/threat.mp4" poster="a/threat.jpg" muted loop playsinline preload="none" aria-label="One road turning from green to dark purple through four Threat levels"></video>
+ <div class="row flip"><video class="loop " src="a/caveman.mp4" poster="a/caveman.jpg" muted loop playsinline preload="none" aria-label="The Caveman stands on the road and hits goblins with his club"></video><div><h3>One of you can go down there</h3><p>Everyone else fights from the outpost. The Caveman jumps down and swings a club.</p></div></div>
+</div></section>
+
+<section class="crew" id="campers"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L29 15.6L48 15.7L73 20.5L91 17.0L108 12.4L131 17.7L144 19.9L157 23.4L178 21.0L188 16.7L216 13.3L238 14.1L256 16.4L267 17.9L278 14.6L301 11.6L313 12.1L335 7.5L358 9.5L367 11.0L376 12.1L398 11.4L415 14.9L428 14.6L447 10.1L475 7.6L501 8.4L510 7.4L531 8.2L559 4.5L586 9.7L598 10.6L608 12.0L632 10.4L657 8.5L668 9.3L692 8.2L706 10.7L729 7.7L741 10.0L767 7.2L789 10.0L799 12.5L818 9.0L830 7.4L854 5.1L875 10.2L896 12.9L908 17.8L937 21.0L950 21.0L975 16.4L987 20.2L1008 23.6L1026 26.0L1050 21.3L1064 24.7L1075 26.0L1097 26.0L1110 19.8L1139 19.4L1154 19.8L1166 21.1L1188 21.7L1205 19.8L1219 14.7L1239 13.0L1256 9.5L1281 11.1L1292 11.2L1310 15.1L1327 13.2L1347 16.9L1356 21.2L1367 15.5L1381 17.4L1409 16.1L1421 14.9L1437 15.2L1448 17.4L1475 14.6L1493 19.6L1507 14.0L1530 13.8L1548 11.4L1570 16.0L1596 14.4L1600 14.2L1600 34Z"/><path fill="#14231d" d="M0 34L0 22.7L29 21.4L48 21.6L73 26.6L91 24.6L108 20.3L131 21.8L144 26.6L157 30.0L178 26.4L188 23.2L216 16.9L238 19.5L256 20.0L267 21.0L278 20.7L301 19.4L313 17.5L335 13.8L358 15.4L367 15.1L376 16.6L398 17.5L415 20.7L428 17.8L447 15.5L475 13.3L501 14.8L510 11.0L531 15.7L559 10.1L586 16.5L598 17.3L608 16.4L632 14.3L657 12.9L668 16.1L692 12.4L706 18.5L729 14.0L741 16.1L767 12.2L789 15.4L799 19.4L818 14.4L830 14.7L854 13.0L875 16.0L896 20.1L908 21.6L937 24.7L950 25.8L975 24.0L987 23.6L1008 28.0L1026 33.0L1050 25.2L1064 28.3L1075 30.3L1097 30.7L1110 25.4L1139 25.2L1154 24.6L1166 28.9L1188 28.3L1205 26.8L1219 21.4L1239 18.7L1256 16.3L1281 18.0L1292 18.8L1310 22.1L1327 19.8L1347 24.8L1356 26.9L1367 19.3L1381 21.7L1409 24.0L1421 18.8L1437 22.2L1448 22.1L1475 19.7L1493 22.7L1507 19.7L1530 21.0L1548 18.2L1570 19.1L1596 20.6L1600 21.3L1600 34Z"/></svg><div class="in"><h2>Five campers, five ways to play</h2></div><div class="five" id="five"></div></section>
+
+<section class="who-made" id="who"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L18 12.9L46 13.1L57 15.9L68 12.8L78 14.4L105 15.6L119 19.0L146 16.6L161 18.1L190 21.8L218 22.9L231 22.9L249 23.1L269 18.9L297 13.7L313 12.2L342 8.8L363 14.1L385 18.6L402 17.4L419 15.7L435 11.4L465 14.2L488 14.7L501 12.0L531 15.7L549 18.0L578 13.0L595 12.3L611 13.1L627 9.6L654 9.7L680 6.8L695 7.9L705 8.1L718 8.1L733 11.9L752 9.9L774 10.5L787 13.9L809 9.2L829 9.1L840 14.7L862 19.6L881 18.3L893 19.5L912 15.6L939 16.4L950 21.0L968 24.3L985 18.5L1006 17.0L1031 16.7L1048 15.5L1067 17.8L1093 16.3L1105 11.3L1126 9.2L1153 9.3L1182 5.9L1209 4.0L1223 4.7L1238 5.8L1258 8.3L1267 10.4L1284 12.3L1300 15.9L1313 11.6L1337 13.5L1350 12.1L1368 9.6L1389 9.6L1410 13.1L1423 11.1L1446 12.6L1470 10.7L1483 6.8L1499 5.6L1523 5.4L1549 4.0L1564 4.9L1578 6.2L1600 7.1L1600 34Z"/><path fill="#e6b566" d="M0 34L0 19.0L18 18.9L46 18.7L57 23.0L68 16.2L78 21.1L105 21.6L119 23.4L146 21.5L161 21.6L190 29.4L218 27.4L231 28.0L249 29.3L269 25.6L297 19.7L313 17.2L342 15.0L363 19.8L385 23.1L402 24.5L419 19.5L435 15.2L465 19.6L488 20.1L501 15.5L531 22.4L549 25.8L578 18.8L595 18.2L611 17.5L627 13.2L654 14.3L680 13.4L695 15.2L705 13.0L718 12.8L733 16.6L752 15.6L774 14.8L787 19.5L809 16.3L829 12.9L840 21.0L862 24.1L881 22.3L893 24.6L912 21.7L939 21.5L950 26.0L968 30.5L985 24.0L1006 24.1L1031 24.5L1048 23.1L1067 24.0L1093 20.1L1105 16.4L1126 13.6L1153 14.9L1182 9.4L1209 11.7L1223 9.0L1238 10.1L1258 15.7L1267 15.5L1284 15.5L1300 19.5L1313 17.8L1337 16.5L1350 18.7L1368 13.1L1389 13.0L1410 18.6L1423 14.9L1446 15.7L1470 16.5L1483 10.6L1499 10.7L1523 13.2L1549 11.2L1564 12.3L1578 11.7L1600 13.3L1600 34Z"/></svg><div class="in"><h2>Who made this</h2><blockquote><p>There’s a few ideas I had for a game. I’ve always loved the idea of board games inside video games and I have a strong passion for roguelite games. This game is a coalescence of my biggest inspirations and some of my favorite games.</p><p>I also have a passion to project my creativity and humor out to the world for other people to enjoy. The main thing I want from this is to hopefully have you and your friends enjoy a nice night on Campfold. It’s intended to be a cozy, funny, and interesting experience.</p><p>I have a fully fleshed out story in my head and I want this game to have a cool story in it.</p><p>Thank you all for even taking the time out of your day to read this and possibly play my game! I wish everyone well in life.</p><footer class="sig">Ayden</footer></blockquote></div></section>
+
+<section class="press" id="press"><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L28 12.9L47 9.6L77 7.0L100 9.2L124 9.1L141 9.0L151 8.1L166 12.0L184 8.4L194 7.8L224 4.2L242 8.5L254 12.5L281 16.1L293 20.3L307 22.5L333 21.6L358 23.3L383 20.2L413 20.6L429 16.0L456 20.7L483 21.4L507 19.4L519 23.0L545 22.3L572 17.7L583 15.0L611 13.6L622 10.6L633 15.3L663 10.8L686 8.6L713 7.2L738 4.0L759 4.9L770 10.6L789 13.7L802 12.1L829 12.7L859 14.9L888 13.4L908 17.7L918 17.7L928 14.7L946 12.2L956 8.4L979 13.1L1001 11.8L1025 7.5L1050 9.3L1070 11.1L1082 11.4L1102 11.4L1122 10.8L1144 10.0L1172 8.3L1198 9.8L1225 13.3L1244 18.5L1270 14.6L1286 12.1L1304 12.8L1324 17.0L1340 20.3L1359 21.3L1371 22.8L1385 23.7L1401 25.4L1426 19.6L1452 19.8L1464 21.2L1482 25.2L1505 20.5L1526 15.5L1540 11.5L1550 11.9L1580 12.0L1594 7.7L1600 7.4L1600 34Z"/><path fill="#f5ede0" d="M0 34L0 18.5L28 19.9L47 16.2L77 10.1L100 15.0L124 14.5L141 16.3L151 11.9L166 15.7L184 15.5L194 12.0L224 9.3L242 12.1L254 16.6L281 23.4L293 23.9L307 29.4L333 25.6L358 29.9L383 26.4L413 27.6L429 22.9L456 26.6L483 29.2L507 24.3L519 27.6L545 28.5L572 21.7L583 19.6L611 16.8L622 16.6L633 20.9L663 15.9L686 13.3L713 12.2L738 8.5L759 9.9L770 16.2L789 21.3L802 15.3L829 19.1L859 20.1L888 21.2L908 24.2L918 22.8L928 21.9L946 16.1L956 13.1L979 19.9L1001 19.6L1025 13.1L1050 16.6L1070 18.7L1082 18.4L1102 16.1L1122 15.0L1144 16.9L1172 15.2L1198 14.1L1225 17.4L1244 23.5L1270 19.1L1286 15.9L1304 20.0L1324 23.5L1340 25.2L1359 28.9L1371 29.0L1385 30.9L1401 29.5L1426 22.7L1452 23.8L1464 24.8L1482 32.2L1505 23.6L1526 22.8L1540 19.4L1550 17.4L1580 19.8L1594 15.0L1600 10.8L1600 34Z"/></svg><div class="in">
+ <h2>Press kit</h2>
+ <div class="cols">
+  <dl>
+   <div><dt>Game</dt><dd>Campfold</dd></div>
+   <div><dt>What it is</dt><dd>Co-op roguelite tower defense</dd></div>
+   <div><dt>Players</dt><dd>1 to 4, online co-op or solo</dd></div>
+   <div><dt>Platform</dt><dd>Windows PC, on Steam</dd></div>
+   <div><dt>Release date</dt><dd>To be announced</dd></div>
+   <div><dt>Price</dt><dd>To be announced</dd></div>
+   <div><dt>Made by</dt><dd>Ayden</dd></div>
+   <div><dt>Made with</dt><dd>Godot</dd></div>
+   <div><dt>Language</dt><dd>English</dd></div>
+   <div><dt>Press contact</dt><dd><a href="mailto:ayden@playcampfold.com">ayden@playcampfold.com</a></dd></div>
+  </dl>
+  <div>
+   <div class="t"><h3>In one sentence</h3><p id="one">Campfold is a co-op tower defense game where a camping trip gets folded into a Mushroom Wizard’s paper world, and you hold the road with whatever you packed.</p><button class="copy" id="copy-one" data-of="one">Copy sentence</button></div>
+   <div class="t"><h3>In one paragraph</h3><p id="para">A strange mushroom lands on the grill, and your camping trip gets folded into paper. Mycelium Mattias, the Mushroom Wizard, wants to watch you fail. Up to four friends vote on their way across a hex map, then defend winding roads with garage junk: a keg on a hose, a jukebox that makes enemies dance, a raccoon in a trash can. Stick a boomerang on a tower, set your friend’s spilled beer on fire, and let a rabid capybara handle the rest.</p><button class="copy" id="copy-para" data-of="para">Copy paragraph</button></div>
+  </div>
+  <div class="t"><h3>Streaming and videos</h3><p>You can stream Campfold, make videos about it and earn money from them.</p></div>
+  <div class="t"><h3>How I use AI</h3><p>Most of Campfold’s pictures were made with Google’s image tools. None of the sounds or music you hear were made with AI.</p></div>
+ </div>
+ <h3 style="margin-top:44px">Logo, key art and screenshots</h3>
+ <div class="pics" id="pics"></div>
+</div></section>
+</main>
+<footer><svg class="tear" viewBox="0 0 1600 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffaf0" d="M0 34L0 15.0L26 13.3L40 16.7L51 16.2L72 17.2L84 18.2L104 21.2L113 24.8L126 26.0L145 26.0L158 22.6L169 24.2L189 19.9L202 15.0L216 15.6L234 17.5L244 20.5L274 22.1L299 24.5L310 22.7L320 24.4L340 19.0L359 21.2L379 16.5L408 11.8L435 17.0L460 21.2L480 17.5L499 19.5L524 17.6L553 12.6L572 8.4L589 14.2L600 19.2L628 20.5L638 19.4L662 14.7L677 10.6L704 15.4L732 17.9L753 13.1L772 16.0L797 11.1L806 7.6L835 4.8L852 6.1L880 4.0L894 8.4L905 6.0L914 11.9L928 12.4L945 17.6L969 18.2L989 15.4L1015 11.4L1037 9.9L1052 10.2L1065 11.8L1075 7.5L1087 4.5L1115 6.2L1138 10.3L1151 15.5L1168 15.0L1187 17.0L1212 13.6L1238 13.1L1253 17.0L1280 20.3L1296 23.7L1321 26.0L1346 26.0L1365 26.0L1390 24.6L1410 22.2L1437 19.9L1462 19.8L1486 17.1L1496 18.6L1508 16.6L1534 11.9L1562 13.2L1583 15.3L1593 10.4L1600 12.0L1600 34Z"/><path fill="#14231d" d="M0 34L0 21.2L26 20.4L40 21.1L51 20.1L72 25.0L84 21.5L104 26.8L113 31.0L126 33.0L145 29.4L158 29.1L169 27.6L189 25.2L202 21.1L216 22.8L234 20.8L244 27.3L274 25.9L299 29.6L310 30.6L320 31.6L340 22.4L359 24.2L379 19.6L408 18.7L435 20.2L460 28.1L480 24.5L499 26.6L524 25.3L553 18.8L572 15.5L589 20.0L600 25.6L628 23.8L638 25.1L662 22.6L677 15.6L704 22.0L732 21.8L753 18.5L772 21.7L797 17.9L806 12.2L835 10.2L852 10.0L880 9.9L894 16.1L905 10.9L914 18.2L928 18.2L945 21.6L969 24.7L989 19.5L1015 17.5L1037 17.9L1052 14.7L1065 18.2L1075 12.2L1087 10.7L1115 10.2L1138 15.8L1151 22.4L1168 19.1L1187 21.8L1212 17.8L1238 16.9L1253 23.4L1280 27.5L1296 29.3L1321 31.2L1346 30.5L1365 30.2L1390 32.3L1410 27.6L1437 26.3L1462 24.2L1486 21.0L1496 21.6L1508 21.1L1534 17.0L1562 18.8L1583 21.4L1593 16.9L1600 19.4L1600 34Z"/></svg><div class="in cta"><img src="a/logo.webp" alt="Campfold" loading="lazy"><span class="wish">Coming to Steam</span><small>The Steam page opens soon</small><p>© 2026 Campfold</p></div></footer>
+<script>
+{
+// Put the Steam page's address here and every "Coming to Steam" sign turns into a Wishlist button.
+const STEAM = '';
+const $ = i => document.getElementById(i);
+if (STEAM) document.querySelectorAll('.wish').forEach(b => {
+  const a = document.createElement('a'); a.className = 'wish'; a.href = STEAM; a.textContent = 'Wishlist on Steam';
+  b.nextElementSibling.remove(); b.replaceWith(a);
+});
+
+// The campers stand on the same 1344 x 756 grid as the game's main menu: x, y, width, height.
+$('scene').insertAdjacentHTML('beforeend', [
+  ['grill_dad', 357, 444, 206, 237, 'who', 0], ['astronaut', 631, 458, 191, 238, 'who', -1.3],
+  ['barfly', 492, 513, 182, 241, 'who', -2.6], ['caveman', 778, 443, 231, 269, 'who', -.7],
+  ['monkey', 1228, 424, 116, 204, 'monkey', 0], ['campfire', 640, 612, 163, 144, 'fire', 0],
+].map(([n, x, y, w, h, c, d]) => `<img class="${c}" src="a/${n}.webp" alt="" style="left:${x/13.44}%;top:${y/7.56}%;width:${w/13.44}%;height:${h/7.56}%;animation-delay:${d}s">`).join(''));
+
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rip = $('rip'), show = () => $('open').classList.add('on');
+if (calm) show(); else {
+  rip.onended = rip.onerror = show;
+  setTimeout(() => { rip.play().then(() => rip.classList.add('on'), show); }, 1600);
+}
+
+// Clips play only while they are on screen, until somebody pauses them. With reduced motion they get play buttons instead.
+const clips = document.querySelectorAll('.loop');
+if (calm) { clips.forEach(v => v.controls = true); $('pause').remove(); }
+else {
+  let still = false; const near = new Set();
+  const go = v => still ? v.pause() : v.play().catch(() => {});
+  const seen = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { near.add(e.target); go(e.target); } else { near.delete(e.target); e.target.pause(); } }), {threshold: .3});
+  clips.forEach(v => seen.observe(v));
+  $('pause').onclick = () => { still = !still; $('pause').textContent = still ? 'Play the clips' : 'Pause the clips'; near.forEach(go); };
+}
+
+$('five').innerHTML = [
+  ['barfly', 'The Barfly', '#a8641a', 'Soaks enemies, slows them down and trips them up.'],
+  ['grilldad', 'Grill Dad', '#a83526', 'Burns whole crowds and calls it light seasoning.'],
+  ['monkey', 'The Grease Monkey', '#2c6272', 'Gets more out of every tower.'],
+  ['caveman', 'The Caveman', '#4b7038', 'Walks onto the road and hits things himself.'],
+  ['astronaut', 'The Lost Astronaut', '#54407e', 'Lifts enemies into the air and drops them on each other. You unlock this one by playing.'],
+].map(([f, n, c, t]) => `<article style="--c:${c}"><h3>${n}</h3><p>${t}</p><img loading="lazy" src="a/bust-${f}.webp" alt=""></article>`).join('');
+
+$('pics').innerHTML = [
+  ['campfold-logo.png', 'Logo, see-through background', 'logo.webp'], ['campfold-key-art.jpg', 'Key art with logo'], ['campfold-key-art-no-text.jpg', 'Wide key art, no text'],
+  ['01-mattias-drops-the-titan.jpg', 'Mattias drops the Titan'],
+  ['02-a-packed-road.jpg', 'A packed road'], ['03-beer-and-oil.jpg', 'Beer and oil on fire'], ['04-the-caveman.jpg', 'The Caveman'],
+  ['05-corrupted-land.jpg', 'Corrupted land'], ['06-the-map.jpg', 'The map'],
+].map(([f, n, s]) => `<a href="a/${f}" target="_blank" rel="noopener" download><img loading="lazy" class="${s ? 'fit' : ''}" src="a/${s || f}" alt=""><span>${n}</span></a>`).join('');
+
+document.querySelectorAll('.copy').forEach(b => { const was = b.textContent; b.onclick = async () => {
+  try { await navigator.clipboard.writeText($(b.dataset.of).textContent); b.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($(b.dataset.of)); b.textContent = 'Selected, now copy it'; }
+  setTimeout(() => b.textContent = was, 1800);
+}; });
+}
+</script></body></html>
