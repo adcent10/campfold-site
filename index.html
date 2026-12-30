@@ -139,6 +139,7 @@ footer p{margin:34px auto 0;font-size:15px;color:#b9c4b4}
   <img class="sky" src="a/sky.jpg" alt="">
   <video class="sky rip" id="rip" src="a/rip.mp4" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
   <img class="sky open" id="open" src="a/sky_open.jpg" alt="">
+  <svg class="sky open" id="eyes" viewBox="0 0 1920 1080" aria-hidden="true"><filter id="soft"><feGaussianBlur stdDeviation="1.3"/></filter><clipPath id="lid1"><polygon points="1074,269 1075,262 1080,257 1087,253.5 1095,251.5 1103,252 1110,255 1117,260 1122,266 1124,272 1118,273 1104,273.5 1092,272.7 1082,271"/></clipPath><g clip-path="url(#lid1)"><polygon points="1074,269 1075,262 1080,257 1087,253.5 1095,251.5 1103,252 1110,255 1117,260 1122,266 1124,272 1118,273 1104,273.5 1092,272.7 1082,271" fill="#cdc8be"/><g class="iris"><circle cx="1099" cy="264" r="12.2" fill="#53595a" stroke="#1b1f1f" stroke-width="1.6"/><circle cx="1099" cy="264" r="5.3" fill="#0a0c0b"/><ellipse cx="1102" cy="260.5" rx="2.5" ry="2" fill="#f6f6f2"/></g><polygon points="1074,269 1075,262 1080,257 1087,253.5 1095,251.5 1103,252 1110,255 1117,260 1122,266 1124,272 1118,273 1104,273.5 1092,272.7 1082,271" fill="none" stroke="#1a0c08" stroke-width="5" opacity=".55" filter="url(#soft)" transform="translate(0 -1.8)"/></g><clipPath id="lid2"><polygon points="1194,272 1195,264 1196,259 1203,257.5 1210,254.5 1216,253.5 1224,255 1230,260 1233,266 1232,270 1226,272.5 1215,273 1202,272.7"/></clipPath><g clip-path="url(#lid2)"><polygon points="1194,272 1195,264 1196,259 1203,257.5 1210,254.5 1216,253.5 1224,255 1230,260 1233,266 1232,270 1226,272.5 1215,273 1202,272.7" fill="#cdc8be"/><g class="iris"><circle cx="1214" cy="264" r="11.8" fill="#53595a" stroke="#1b1f1f" stroke-width="1.6"/><circle cx="1214" cy="264" r="5.3" fill="#0a0c0b"/><ellipse cx="1217" cy="260.5" rx="2.5" ry="2" fill="#f6f6f2"/></g><polygon points="1194,272 1195,264 1196,259 1203,257.5 1210,254.5 1216,253.5 1224,255 1230,260 1233,266 1232,270 1226,272.5 1215,273 1202,272.7" fill="none" stroke="#1a0c08" stroke-width="5" opacity=".55" filter="url(#soft)" transform="translate(0 -1.8)"/></g></svg>
   <div class="glow"></div>
  </div>
  <img class="logo" src="a/logo.webp" alt="Campfold">
@@ -235,7 +236,25 @@ $('scene').insertAdjacentHTML('beforeend', [
 ].map(([n, x, y, w, h, c, d]) => `<img class="${c}" src="a/${n}.webp" alt="" style="left:${x/13.44}%;top:${y/7.56}%;width:${w/13.44}%;height:${h/7.56}%;animation-delay:${d}s">`).join(''));
 
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const rip = $('rip'), show = () => $('open').classList.add('on');
+const rip = $('rip'), watching = !calm && matchMedia('(hover:hover) and (pointer:fine)').matches,
+  show = () => { $('open').classList.add('on'); $('eyes').classList.toggle('on', watching); };
+
+// Mattias watches the cursor. Touch screens and reduced motion keep the picture's own eyes.
+if (watching) {
+  const [l, r] = $('eyes').querySelectorAll('.iris'); let x = -.36, y = 0, tx = x, ty = y, run = 0;
+  const step = () => {
+    x += (tx - x) * .16; y += (ty - y) * .16;
+    l.setAttribute('transform', `translate(${x * 11} ${y * 3.4})`); r.setAttribute('transform', `translate(${x * 8.5} ${y * 3.4})`);
+    run = Math.abs(tx - x) + Math.abs(ty - y) > .004 ? requestAnimationFrame(step) : 0;
+  };
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  addEventListener('pointermove', e => {
+    const b = $('scene').getBoundingClientRect(); if (b.bottom < 0) return;
+    tx = clamp((e.clientX - b.left - b.width * .6) / (b.width * .3)); ty = clamp((e.clientY - b.top - b.height * .244) / (b.height * .4));
+    if (!run) run = requestAnimationFrame(step);
+  }, {passive: true});
+  step();
+}
 if (calm) show(); else {
   rip.onended = rip.onerror = show;
   setTimeout(() => { rip.play().then(() => rip.classList.add('on'), show); }, 1600);
